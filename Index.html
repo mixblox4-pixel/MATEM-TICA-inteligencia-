@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>MathIA • Inteligência Artificial Matemática</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.container {
+    background: #111;
+    padding: 25px;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+h1 {
+    text-align: center;
+    color: #00ffcc;
+}
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 16px;
+}
+input {
+    background: #222;
+    color: #fff;
+}
+button {
+    background: #00ffcc;
+    color: #000;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover {
+    background: #00ccaa;
+}
+.result {
+    margin-top: 15px;
+    background: #222;
+    padding: 10px;
+    border-radius: 6px;
+    min-height: 30px;
+}
+.vip {
+    display: none;
+    margin-top: 20px;
+    padding: 10px;
+    background: #1a3d3d;
+    border-radius: 6px;
+}
+.footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- TELA DE NOME -->
+<div id="telaNome">
+    <h1>🤖 MathIA</h1>
+    <input type="text" id="nomeUsuario" placeholder="Digite seu nome">
+    <button onclick="salvarNome()">Entrar</button>
+</div>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<div id="conteudo" style="display:none;">
+    <h1>🤖 MathIA</h1>
+
+    <input type="text" id="conta" placeholder="Digite a conta (ex: 10*(2+3))">
+    <button onclick="resolver()">Resolver</button>
+
+    <div class="result" id="resultado"></div>
+
+    <hr style="margin:15px 0;">
+
+    <input type="password" id="senhaVip" placeholder="Senha VIP">
+    <button onclick="entrarVip()">Entrar no VIP</button>
+
+    <div class="vip" id="areaVip">
+        <h3>👑 Área VIP</h3>
+        <p>👤 Jogador: <b id="nomeMostrado"></b></p>
+        <p>👥 Pessoas conectadas agora: <b id="onlineCount">0</b></p>
+        <p>Aqui pode ter funções secretas, eventos e vantagens.</p>
+    </div>
+
+    <div class="footer">
+        © 2026 MathIA • Todos os direitos reservados
+    </div>
+</div>
+
+</div>
+
+<script>
+// ===== SALVAR NOME =====
+function salvarNome() {
+    const nome = document.getElementById("nomeUsuario").value.trim();
+
+    if (nome === "") {
+        alert("Digite seu nome!");
+        return;
+    }
+
+    localStorage.setItem("nomeJogador", nome);
+
+    document.getElementById("telaNome").style.display = "none";
+    document.getElementById("conteudo").style.display = "block";
+    document.getElementById("nomeMostrado").innerText = nome;
+}
+
+// SE JÁ TIVER NOME SALVO
+window.onload = () => {
+    const nome = localStorage.getItem("nomeJogador");
+    if (nome) {
+        document.getElementById("telaNome").style.display = "none";
+        document.getElementById("conteudo").style.display = "block";
+        document.getElementById("nomeMostrado").innerText = nome;
+    }
+};
+
+// ===== CALCULADORA =====
+function resolver() {
+    const conta = document.getElementById("conta").value;
+    const resultado = document.getElementById("resultado");
+
+    try {
+        let contaFormatada = conta
+            .replace(/\^/g, "**")
+            .replace(/sqrt/g, "Math.sqrt");
+
+        let resposta = eval(contaFormatada);
+        resultado.innerHTML = "✅ Resultado: <b>" + resposta + "</b>";
+    } catch {
+        resultado.innerHTML = "❌ Conta inválida";
+    }
+}
+
+// ===== VIP =====
+function entrarVip() {
+    const senha = document.getElementById("senhaVip").value;
+    if (senha === "vip_123") {
+        document.getElementById("areaVip").style.display = "block";
+        alert("Acesso VIP liberado!");
+    } else {
+        alert("Senha VIP incorreta!");
+    }
+}
+
+// ===== CONTADOR DE CONECTADOS =====
+let online = localStorage.getItem("onlinePlayers");
+online = online ? parseInt(online) + 1 : 1;
+localStorage.setItem("onlinePlayers", online);
+document.getElementById("onlineCount").innerText = online;
+
+window.addEventListener("beforeunload", () => {
+    let atual = parseInt(localStorage.getItem("onlinePlayers"));
+    localStorage.setItem("onlinePlayers", Math.max(atual - 1, 0));
+});
+</script>
+
+</body>
+</html>
